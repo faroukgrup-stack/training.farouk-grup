@@ -1,387 +1,1244 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الدليل المالي لغير الماليين | فاروق العظم</title>
-    <script src="protect.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+<title>الدليل المالي لغير الماليين | متجر مجموعة فاروق للإستشارات والأعمال</title>
+<meta name="description" content="الدليل الشامل لفهم وتفكيك رموز منظومة الإدارة المالية بكل بساطة ووضوح - لرواد الأعمال والمدراء غير الماليين">
+<meta name="theme-color" content="#1a140e">
 
-    <meta name="description" content="الدليل الشامل لفهم وتفكيك رموز منظومة الإدارة المالية بكل بساطة ووضوح - لرواد الأعمال والمدراء غير الماليين">
-    <!-- الخطوط -->
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root {
-            --gold: #b8860b;
-            --gold-light: #d4b15a;
-            --finance-green: #0d5c3b;
-            --finance-dark: #1a3a2a;
-            --finance-bg: #f5f7f5;
-            --dark: #1e1e1e;
-            --light: #ffffff;
-            --text-dark: #2c3e2f;
-            --text-muted: #546e5d;
-            --shadow-sm: 0 10px 30px rgba(0,0,0,0.06);
-            --shadow-lg: 0 20px 50px rgba(13,92,59,0.12);
-            --border-light: rgba(13,92,59,0.1);
-        }
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background: var(--finance-bg);
-            color: var(--text-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        .section-title {
-            font-size: 2rem; font-weight: 900; text-align: center; margin-bottom: 50px;
-            color: var(--finance-dark); position: relative;
-        }
-        .section-title:after {
-            content: ''; display: block; width: 60px; height: 3px;
-            background: var(--gold); margin: 15px auto 0; border-radius: 3px;
-        }
-        /* هيدر */
-        .landing-header {
-            text-align: center; padding: 30px 20px 20px; background: var(--light);
-            border-bottom: 1px solid var(--border-light);
-        }
-        .landing-header .logo-container {
-            display: inline-flex; align-items: center; justify-content: center; gap: 15px;
-            background: var(--finance-dark); padding: 10px 30px; border-radius: 50px;
-        }
-        .landing-header h1 {
-            font-family: 'Cairo', sans-serif; font-size: 1.4rem; font-weight: 900;
-            color: var(--gold); letter-spacing: 1px;
-        }
-        /* Hero */
-        .hero {
-            padding: 60px 0; background: linear-gradient(135deg, var(--finance-bg) 0%, #e8f0ea 100%);
-        }
-        .hero-grid {
-            display: flex; align-items: center; gap: 50px; flex-wrap: wrap;
-        }
-        .hero-content { flex: 1; min-width: 300px; }
-        .hero-badge {
-            display: inline-block; background: var(--gold); color: var(--light);
-            padding: 6px 25px; border-radius: 30px; font-weight: 700; font-size: 0.9rem;
-            margin-bottom: 20px; letter-spacing: 1px;
-        }
-        .hero-content h2 {
-            font-size: 3rem; font-weight: 900; line-height: 1.3; color: var(--finance-dark);
-            margin-bottom: 20px;
-        }
-        .hero-content h2 span { color: var(--finance-green); }
-        .hero-content p {
-            font-size: 1.2rem; color: var(--text-muted); margin-bottom: 30px;
-        }
-        .hero-image { flex: 0.8; min-width: 280px; text-align: center; }
-        .hero-image img {
-            max-width: 100%; height: auto; border-radius: 12px;
-            box-shadow: 20px 20px 40px rgba(0,0,0,0.15); border: 4px solid var(--light);
-            transform: rotate(2deg); transition: transform 0.3s;
-        }
-        .hero-image img:hover { transform: rotate(0deg); }
-        .btn-gold {
-            background: var(--gold); border: none; border-radius: 50px;
-            padding: 16px 40px; font-size: 1.2rem; font-weight: 700;
-            color: var(--finance-dark); cursor: pointer; transition: 0.3s;
-            display: inline-flex; align-items: center; gap: 10px;
-            box-shadow: 0 8px 20px rgba(184,134,11,0.3);
-        }
-        .btn-gold:hover {
-            background: var(--gold-light); color: var(--finance-dark);
-            transform: translateY(-3px); box-shadow: 0 12px 30px rgba(184,134,11,0.4);
-        }
-        .trust-badges {
-            display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap;
-        }
-        .trust-badges span {
-            display: flex; align-items: center; gap: 8px; font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-        .trust-badges i { color: var(--finance-green); }
-        /* المشكلة */
-        .problem-section { padding: 80px 0; background: var(--light); }
-        .problem-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
-            gap: 25px; margin-top: 30px;
-        }
-        .problem-card {
-            background: #fafbfa; padding: 30px; border-radius: 20px;
-            border: 1px solid var(--border-light); transition: 0.3s;
-        }
-        .problem-card:hover { border-color: var(--gold); box-shadow: var(--shadow-sm); }
-        .problem-card i { font-size: 2rem; color: #c0392b; margin-bottom: 15px; }
-        .problem-card h4 { font-size: 1.3rem; margin-bottom: 12px; color: var(--finance-dark); }
-        /* الفوائد / ماذا ستتعلم */
-        .benefits-section { padding: 80px 0; background: var(--finance-bg); }
-        .benefits-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
-            gap: 30px; margin-top: 30px;
-        }
-        .benefit-card {
-            background: var(--light); padding: 35px 25px; border-radius: 30px;
-            box-shadow: var(--shadow-sm); border-bottom: 4px solid var(--finance-green);
-            transition: 0.3s; text-align: center;
-        }
-        .benefit-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
-        .benefit-icon {
-            width: 70px; height: 70px; background: rgba(13,92,59,0.1);
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 20px; font-size: 2rem; color: var(--finance-green);
-        }
-        .benefit-card h4 { font-size: 1.4rem; margin-bottom: 15px; }
-        .benefit-card p { color: var(--text-muted); }
-        /* اقتباس من الكتاب */
-        .quote-section { padding: 60px 0; background: var(--finance-dark); color: var(--light); text-align: center; }
-        .quote-text {
-            font-size: 1.4rem; max-width: 800px; margin: 0 auto; font-style: italic;
-            line-height: 1.8;
-        }
-        .quote-author { margin-top: 20px; color: var(--gold); font-weight: 700; }
-        /* عن الكتاب */
-        .book-features { padding: 80px 0; background: var(--light); }
-        .feature-row {
-            display: flex; align-items: center; gap: 50px; flex-wrap: wrap;
-            margin-top: 40px;
-        }
-        .feature-content { flex: 1; min-width: 300px; }
-        .feature-list { list-style: none; }
-        .feature-list li {
-            display: flex; gap: 15px; margin-bottom: 25px;
-        }
-        .feature-list i { color: var(--finance-green); font-size: 1.5rem; width: 30px; }
-        .feature-list h5 { font-size: 1.2rem; margin-bottom: 5px; color: var(--finance-dark); }
-        .feature-gallery {
-            flex: 1; min-width: 300px; display: flex; gap: 15px; justify-content: center;
-        }
-        .feature-gallery img {
-            width: 45%; height: auto; border-radius: 12px; box-shadow: var(--shadow-sm);
-            object-fit: cover; transition: transform 0.3s;
-        }
-        .feature-gallery img:hover { transform: scale(1.02); }
-        /* جدول المحتويات */
-        .toc-section { padding: 60px 0; background: var(--finance-bg); }
-        .toc-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
-            gap: 15px; margin-top: 30px;
-        }
-        .toc-item {
-            background: var(--light); padding: 15px 20px; border-radius: 50px;
-            display: flex; align-items: center; gap: 12px; border: 1px solid var(--border-light);
-        }
-        .toc-item i { color: var(--gold); }
-        /* عن المؤلف */
-        .author-section { padding: 80px 0; background: var(--light); }
-        .author-grid {
-            display: flex; align-items: center; gap: 50px; flex-wrap: wrap;
-        }
-        .author-image { flex: 0.5; min-width: 250px; text-align: center; }
-        .author-image img {
-            max-width: 100%; height: auto; border-radius: 20px;
-            box-shadow: var(--shadow-lg); border: 3px solid var(--gold-light);
-        }
-        .author-content { flex: 1; min-width: 300px; }
-        .author-content h4 { font-size: 1.8rem; margin-bottom: 10px; }
-        .author-title { color: var(--gold); font-weight: 700; margin-bottom: 20px; }
-        .author-stats { display: flex; gap: 30px; margin: 25px 0; }
-        .stat-item { text-align: center; }
-        .stat-number { font-size: 2rem; font-weight: 900; color: var(--finance-green); }
-        /* الأسئلة الشائعة */
-        .faq-section { padding: 60px 0; background: var(--finance-bg); }
-        .faq-grid { max-width: 800px; margin: 30px auto 0; }
-        .faq-item {
-            background: var(--light); padding: 20px 25px; border-radius: 16px;
-            margin-bottom: 15px; border: 1px solid var(--border-light);
-        }
-        .faq-question {
-            font-weight: 700; font-size: 1.1rem; display: flex; justify-content: space-between;
-            cursor: pointer; color: var(--finance-dark);
-        }
-        .faq-answer {
-            margin-top: 15px; color: var(--text-muted); display: none; padding-top: 10px;
-            border-top: 1px solid var(--border-light);
-        }
-        .faq-item.active .faq-answer { display: block; }
-        .faq-item.active .faq-question i { transform: rotate(180deg); }
-        /* CTA */
-        .cta-section {
-            padding: 80px 0; background: linear-gradient(135deg, var(--finance-dark) 0%, #0d3b28 100%);
-            color: var(--light); text-align: center;
-        }
-        .cta-section h3 { font-size: 2.2rem; margin-bottom: 20px; }
-        .cta-section p { max-width: 600px; margin: 0 auto 30px; opacity: 0.9; }
-        .cta-section .btn-gold { background: var(--gold); color: var(--finance-dark); }
-        /* الفوتر */
-        footer {
-            background: var(--dark); color: #aaa; padding: 40px 20px;
-            text-align: center; font-size: 0.9rem;
-        }
-        footer span { color: var(--gold); }
-        /* نافذة الدفع */
-        .modal-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.8);
-            backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
-            z-index: 2000; visibility: hidden; opacity: 0; transition: 0.3s;
-        }
-        .modal-overlay.active { visibility: visible; opacity: 1; }
-        .modal-card {
-            background: var(--light); padding: 30px; border-radius: 30px;
-            width: 90%; max-width: 850px; max-height: 90vh; position: relative;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow-y: auto;
-        }
-        .modal-close {
-            position: absolute; top: 15px; right: 20px; font-size: 30px;
-            cursor: pointer; color: var(--text-muted); transition: 0.3s;
-        }
-        .modal-close:hover { color: var(--finance-dark); }
-        .modal-card h2 { text-align: center; margin-bottom: 25px; color: var(--finance-dark); }
-        #paymentIframe { width: 100%; height: 600px; border: none; border-radius: 20px; }
-        @media (max-width: 768px) {
-            .hero-content h2 { font-size: 2.2rem; }
-            .hero-image img { transform: none; }
-            .section-title { font-size: 1.8rem; }
-            .feature-gallery { flex-direction: column; align-items: center; }
-            .feature-gallery img { width: 80%; }
-        }
-    </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Alexandria:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ============================================================
+   متغيرات هوية مجموعة فاروق — مطابقة لملف المتجر
+   ============================================================ */
+:root{
+    --deep:#0f0b07;
+    --bg:#1a140e;
+    --bg-2:#221b13;
+    --surface:#2a2117;
+    --surface-2:#33291c;
+    --orange:#FF6A10;
+    --orange-2:#FF8E2E;
+    --gold:#FFC27A;
+    --text:#F5EDE0;
+    --muted:#A79B8A;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.14);
+    --orange-soft:rgba(255,142,46,.12);
+    --gold-soft:rgba(255,194,122,.10);
+    --shadow-sm:0 6px 20px rgba(0,0,0,.35);
+    --shadow-md:0 16px 40px rgba(0,0,0,.45);
+    --shadow-lg:0 30px 70px rgba(0,0,0,.55);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:hidden}
+body{
+    font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    -webkit-text-size-adjust:100%;
+}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;touch-action:manipulation}
+ul{list-style:none}
+h1,h2,h3,h4{font-family:'Alexandria',sans-serif;line-height:1.3}
+
+:focus-visible{outline:2px solid var(--orange-2);outline-offset:3px;border-radius:6px}
+
+.container{width:min(1240px,100% - 40px);margin-inline:auto}
+
+.skip-link{
+    position:absolute;top:-60px;right:20px;
+    background:var(--orange);color:var(--deep);
+    padding:10px 20px;border-radius:10px;font-weight:700;
+    z-index:10000;transition:top .2s;
+}
+.skip-link:focus{top:20px}
+
+/* ============================================================
+   الأزرار — مطابقة لنظام أزرار المتجر
+   ============================================================ */
+.btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:13px 24px;border-radius:12px;font-weight:700;font-size:.96rem;
+    transition:all .28s cubic-bezier(.2,.8,.3,1);white-space:nowrap;
+    border:2px solid transparent;line-height:1.2;
+    max-width:100%;
+}
+.btn i{font-size:.9em;flex-shrink:0}
+.btn-gold{
+    background:var(--orange);color:var(--deep);
+    box-shadow:0 8px 22px rgba(255,106,16,.28);
+}
+.btn-gold:hover{
+    background:var(--orange-2);
+    transform:translateY(-2px);
+    box-shadow:0 12px 28px rgba(255,106,16,.42);
+}
+.btn-outline{
+    border-color:var(--line-2);color:var(--text);
+    background:transparent;
+}
+.btn-outline:hover{
+    border-color:var(--orange-2);color:var(--gold);
+    transform:translateY(-2px);
+}
+.btn-sm{padding:9px 16px;font-size:.85rem;border-radius:10px;gap:7px}
+.btn-lg{padding:15px 30px;font-size:1rem;border-radius:14px}
+.btn-full{width:100%}
+
+/* ============================================================
+   الهيدر — مطابق لهيدر المتجر
+   ============================================================ */
+.site-header{
+    position:sticky;top:0;z-index:900;
+    background:rgba(26,20,14,.85);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:background .3s, border-color .3s, box-shadow .3s;
+}
+.site-header.scrolled{
+    background:rgba(15,11,7,.96);
+    border-bottom-color:var(--line);
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;height:78px;
+}
+.brand{
+    display:flex;align-items:center;gap:11px;
+    flex:1 1 auto;min-width:0;
+}
+.brand img{height:44px;width:auto;flex-shrink:0}
+.brand-text{min-width:0;overflow:hidden}
+.brand-text strong{
+    display:block;font-family:'Alexandria';
+    font-size:.94rem;font-weight:800;color:var(--text);
+    letter-spacing:.2px;line-height:1.2;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand-text small{
+    display:block;color:var(--muted);
+    font-size:.7rem;font-weight:500;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.main-nav{display:flex;gap:2px;align-items:center;flex-shrink:0}
+.main-nav a{
+    padding:9px 14px;border-radius:10px;
+    font-weight:600;font-size:.92rem;
+    color:var(--muted);
+    transition:color .2s, background .2s;
+    white-space:nowrap;
+}
+.main-nav a:hover{color:var(--gold);background:var(--orange-soft)}
+.main-nav a.is-active{color:var(--gold)}
+
+.nav-actions{
+    display:flex;align-items:center;gap:10px;
+    flex-shrink:0;
+}
+.nav-toggle{
+    display:none;
+    width:42px;height:42px;border-radius:10px;
+    background:var(--surface);border:1px solid var(--line);
+    align-items:center;justify-content:center;
+    flex-direction:column;gap:5px;
+    transition:background .2s;
+    flex-shrink:0;
+}
+.nav-toggle:hover{background:var(--surface-2)}
+.nav-toggle span{
+    display:block;width:18px;height:2px;
+    background:var(--text);border-radius:2px;
+    transition:transform .25s, opacity .25s;
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============================================================
+   قائمة الجوال
+   ============================================================ */
+.mobile-nav-overlay{
+    position:fixed;inset:0;z-index:950;
+    background:rgba(0,0,0,.65);
+    opacity:0;visibility:hidden;
+    transition:opacity .3s, visibility .3s;
+}
+.mobile-nav-overlay.open{opacity:1;visibility:visible}
+
+.mobile-nav{
+    position:fixed;top:0;right:0;bottom:0;z-index:960;
+    width:min(300px, 82vw);
+    max-width:100vw;
+    height:100vh;height:100dvh;
+    background:var(--surface);
+    border-left:1px solid var(--line);
+    transform:translateX(100%);
+    transition:transform .35s cubic-bezier(.2,.8,.3,1), visibility .35s;
+    visibility:hidden;
+    display:flex;flex-direction:column;
+    padding:20px;
+    overflow-y:auto;overflow-x:hidden;
+    direction:rtl;
+    -webkit-overflow-scrolling:touch;
+    box-shadow:-20px 0 50px rgba(0,0,0,.45);
+}
+.mobile-nav.open{transform:translateX(0);visibility:visible}
+
+.mobile-nav__head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-bottom:16px;margin-bottom:16px;
+    border-bottom:1px solid var(--line);
+    flex-shrink:0;
+}
+.mobile-nav__title{
+    font-family:'Alexandria';font-weight:800;font-size:1rem;
+    color:var(--text);
+}
+.mobile-nav__close{
+    width:36px;height:36px;border-radius:10px;
+    background:var(--surface-2);
+    display:grid;place-items:center;
+    color:var(--text);font-size:1rem;
+    transition:background .2s, color .2s;
+    flex-shrink:0;
+}
+.mobile-nav__close:hover{background:var(--orange);color:var(--deep)}
+
+.mobile-nav__links{
+    display:flex;flex-direction:column;gap:4px;
+    flex-shrink:0;
+}
+.mobile-nav__links a{
+    display:block;width:100%;
+    padding:13px 14px;border-radius:10px;
+    font-weight:600;font-size:.96rem;
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text);
+    transition:background .2s, color .2s;
+    text-align:right;
+}
+.mobile-nav__links a:hover{background:var(--orange-soft);color:var(--gold) !important;-webkit-text-fill-color:var(--gold)}
+
+.mobile-nav__ctas{
+    margin-top:auto;padding-top:20px;
+    display:flex;flex-direction:column;gap:10px;
+    flex-shrink:0;
+}
+.mobile-nav__ctas .btn{
+    width:100%;
+    white-space:normal;
+    text-align:center;
+    line-height:1.35;
+    padding:12px 14px;
+    font-size:.86rem;
+    min-width:0;
+}
+
+@media (hover:none){
+    .mobile-nav__close:hover{background:var(--surface-2);color:var(--text)}
+    .mobile-nav__links a:hover{background:transparent;color:var(--text) !important;-webkit-text-fill-color:var(--text)}
+    .btn-gold:hover{transform:none}
+    .btn-outline:hover{transform:none}
+}
+
+/* ============================================================
+   عناصر عامة
+   ============================================================ */
+.section{padding:76px 0}
+.section-head{text-align:center;max-width:720px;margin:0 auto 44px}
+.section-head h2{
+    font-size:clamp(1.6rem, 3vw, 2.2rem);
+    font-weight:900;color:var(--text);
+    margin:14px 0 12px;
+}
+.section-head p{color:var(--muted);font-size:1rem}
+
+.eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.76rem;font-weight:700;letter-spacing:.4px;
+    color:var(--gold);
+    background:var(--orange-soft);
+    padding:6px 16px;border-radius:50px;
+    border:1px solid rgba(255,142,46,.22);
+    max-width:100%;
+}
+.eyebrow i{font-size:.85em;flex-shrink:0}
+
+/* ============================================================
+   Hero — مطابق لهيرو المتجر
+   ============================================================ */
+.hero{
+    position:relative;overflow:hidden;
+    padding:56px 0 72px;
+    background:
+        radial-gradient(700px 420px at 85% -10%, rgba(255,142,46,.14), transparent 65%),
+        radial-gradient(600px 400px at -5% 30%, rgba(255,142,46,.06), transparent 60%),
+        var(--bg);
+}
+.hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;
+    gap:56px;align-items:center;
+}
+.hero-copy .eyebrow{margin-bottom:20px}
+.hero h1{
+    font-size:clamp(1.9rem, 3.6vw, 3rem);
+    font-weight:900;letter-spacing:-.5px;
+    margin-bottom:18px;
+    color:var(--text);
+}
+.hero h1 .grad{
+    background:linear-gradient(120deg, var(--orange-2), var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{
+    font-size:1.02rem;color:var(--muted);
+    max-width:540px;margin-bottom:26px;
+}
+
+.hero-badges{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin-bottom:20px;
+}
+.card-badge{
+    display:inline-flex;align-items:center;gap:5px;
+    background:rgba(15,11,7,.85);color:var(--gold);
+    font-size:.68rem;font-weight:700;
+    padding:5px 11px;border-radius:50px;
+    border:1px solid rgba(255,194,122,.25);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+
+.price-hero{
+    display:flex;align-items:baseline;gap:12px;
+    flex-wrap:wrap;margin-bottom:22px;
+}
+.price-hero .price{
+    font-family:'Alexandria';font-size:2.2rem;
+    font-weight:900;color:var(--gold);line-height:1;
+}
+.price-hero small{
+    font-size:.78rem;color:var(--muted);font-weight:500;
+    background:var(--surface);padding:4px 11px;
+    border-radius:20px;border:1px solid var(--line);
+}
+
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap}
+.hero-meta span{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:.74rem;font-weight:600;
+    background:var(--surface);
+    color:var(--muted);
+    padding:6px 12px;border-radius:9px;
+    border:1px solid var(--line);
+}
+.hero-meta i{color:var(--orange-2);font-size:.78rem}
+
+.hero-visual{
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    max-width:100%;
+}
+.hero-visual::before{
+    content:'';position:absolute;
+    inset:12% 8%;
+    background:radial-gradient(circle, rgba(255,142,46,.22), transparent 65%);
+    filter:blur(30px);z-index:0;
+}
+.hero-cover{
+    position:relative;z-index:1;
+    width:min(100%, 430px);
+    padding:20px;
+    border-radius:24px;
+    background:linear-gradient(145deg, var(--surface), var(--bg-2));
+    border:1px solid var(--line);
+    box-shadow:
+        0 28px 60px rgba(0,0,0,.55),
+        0 0 0 1px var(--line),
+        0 0 50px rgba(255,106,16,.12);
+}
+.hero-cover img{
+    width:100%;border-radius:16px;
+    border:1px solid rgba(255,194,122,.16);
+    box-shadow:18px 22px 52px rgba(0,0,0,.46);
+    object-fit:contain;
+}
+
+/* ============================================================
+   المشكلة
+   ============================================================ */
+.problem-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+.problem-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px 22px;
+    transition:border-color .3s, transform .3s, box-shadow .3s;
+    box-shadow:var(--shadow-sm);
+}
+.problem-card:hover{
+    border-color:rgba(255,142,46,.35);
+    transform:translateY(-4px);
+    box-shadow:var(--shadow-md);
+}
+.problem-icon{
+    width:52px;height:52px;
+    border-radius:14px;
+    background:var(--orange-soft);
+    color:var(--orange-2);
+    display:grid;place-items:center;
+    font-size:1.2rem;
+    margin-bottom:14px;
+}
+.problem-card h4{
+    font-size:1.02rem;font-weight:800;
+    color:var(--text);margin-bottom:8px;
+    line-height:1.5;
+}
+.problem-card p{color:var(--muted);font-size:.86rem;line-height:1.65}
+
+.problem-note{
+    text-align:center;margin-top:30px;
+    color:var(--gold);font-weight:500;
+    font-size:.96rem;
+}
+
+/* ============================================================
+   الاقتباس
+   ============================================================ */
+.quote-band{
+    position:relative;overflow:hidden;
+    background:linear-gradient(120deg, var(--deep), var(--surface));
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:56px 0;
+    text-align:center;
+}
+.quote-band::before{
+    content:'';position:absolute;
+    width:560px;height:560px;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,142,46,.16), transparent 65%);
+    top:-260px;left:-100px;pointer-events:none;
+}
+.quote-band::after{
+    content:'';position:absolute;
+    width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,142,46,.08), transparent 65%);
+    bottom:-180px;right:-60px;pointer-events:none;
+}
+.quote-text{
+    position:relative;z-index:1;
+    font-family:'Alexandria';
+    font-size:clamp(1.2rem, 2.2vw, 1.65rem);
+    font-weight:700;
+    color:var(--text);
+    max-width:880px;margin:0 auto;
+    line-height:1.85;
+}
+.quote-author{
+    position:relative;z-index:1;
+    margin-top:18px;color:var(--gold);
+    font-weight:700;font-size:.9rem;
+}
+
+/* ============================================================
+   ماذا ستتعلم
+   ============================================================ */
+.benefits-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+.benefit-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:28px 22px;
+    text-align:center;
+    transition:border-color .3s, transform .3s, box-shadow .3s;
+    box-shadow:var(--shadow-sm);
+}
+.benefit-card:hover{
+    border-color:rgba(255,142,46,.35);
+    transform:translateY(-5px);
+    box-shadow:var(--shadow-md);
+}
+.benefit-icon{
+    width:58px;height:58px;
+    border-radius:14px;
+    background:var(--orange-soft);
+    color:var(--orange-2);
+    display:grid;place-items:center;
+    font-size:1.35rem;
+    margin:0 auto 16px;
+}
+.benefit-card h4{
+    font-size:1rem;font-weight:800;
+    color:var(--text);margin-bottom:8px;
+    line-height:1.5;
+}
+.benefit-card p{color:var(--muted);font-size:.86rem;line-height:1.65}
+
+/* ============================================================
+   رحلة التعلم
+   ============================================================ */
+.journey-row{
+    display:grid;grid-template-columns:1.05fr .95fr;
+    gap:44px;align-items:center;
+}
+.journey-list{
+    display:grid;gap:14px;
+}
+.journey-item{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:16px 18px;
+    border-radius:14px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    transition:border-color .3s, transform .3s;
+}
+.journey-item:hover{
+    border-color:rgba(255,142,46,.35);
+    transform:translateX(-3px);
+}
+.journey-item > i{
+    color:var(--orange-2);
+    font-size:1.15rem;
+    margin-top:3px;
+    flex:0 0 auto;
+}
+.journey-item h5{
+    font-family:'Alexandria';
+    font-size:.96rem;font-weight:800;
+    color:var(--text);margin-bottom:4px;
+    line-height:1.5;
+}
+.journey-item p{color:var(--muted);font-size:.85rem;line-height:1.6}
+
+.journey-gallery{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+.journey-gallery img{
+    width:100%;border-radius:18px;
+    border:1px solid var(--line);
+    box-shadow:var(--shadow-md);
+    object-fit:cover;
+    transition:transform .3s, border-color .3s;
+}
+.journey-gallery img:hover{
+    transform:translateY(-4px);
+    border-color:rgba(255,142,46,.35);
+}
+
+/* ============================================================
+   فصول الكتاب
+   ============================================================ */
+.toc-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);
+    gap:14px;
+}
+.toc-item{
+    display:flex;align-items:center;gap:12px;
+    padding:15px 18px;
+    border-radius:14px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    color:var(--text);
+    font-size:.9rem;font-weight:600;
+    transition:border-color .3s, transform .3s;
+}
+.toc-item:hover{
+    border-color:rgba(255,142,46,.35);
+    transform:translateX(-3px);
+}
+.toc-item i{color:var(--orange-2);flex:0 0 auto}
+
+/* ============================================================
+   المؤلف
+   ============================================================ */
+.author-grid{
+    display:grid;grid-template-columns:.55fr 1.45fr;
+    gap:48px;align-items:center;
+}
+.author-image{
+    display:flex;justify-content:center;
+}
+.author-image img{
+    width:min(100%, 300px);
+    border-radius:22px;
+    border:2px solid rgba(255,194,122,.28);
+    box-shadow:var(--shadow-lg);
+    object-fit:cover;
+}
+.author-content h4{
+    font-size:1.65rem;font-weight:900;
+    color:var(--text);margin-bottom:6px;
+}
+.author-title{
+    color:var(--gold);font-weight:600;
+    font-size:.9rem;margin-bottom:16px;
+    line-height:1.75;
+}
+.author-content p{color:var(--muted);font-size:.92rem;line-height:1.75}
+
+.author-stats{
+    display:flex;flex-wrap:wrap;gap:14px;
+    margin-top:22px;
+}
+.stat-item{
+    flex:1 1 130px;text-align:center;
+    padding:16px 12px;
+    border-radius:14px;
+    background:var(--surface);
+    border:1px solid var(--line);
+}
+.stat-number{
+    display:block;
+    font-family:'Alexandria';
+    font-size:1.7rem;font-weight:900;
+    color:var(--gold);line-height:1.2;
+}
+.stat-item p{
+    color:var(--muted);font-size:.76rem;
+    margin-top:4px;
+}
+
+/* ============================================================
+   الأسئلة الشائعة
+   ============================================================ */
+.faq-grid{
+    max-width:860px;margin:0 auto;
+    display:grid;gap:14px;
+}
+.faq-item{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    transition:border-color .25s;
+}
+.faq-item.active{border-color:rgba(255,142,46,.35)}
+.faq-question{
+    width:100%;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;
+    padding:18px 22px;
+    color:var(--text);
+    font-weight:700;font-size:.95rem;
+    cursor:pointer;
+    background:transparent;
+    border:0;
+    text-align:right;
+    font-family:inherit;
+}
+.faq-question i{
+    color:var(--orange-2);
+    transition:transform .25s;
+    flex:0 0 auto;
+}
+.faq-item.active .faq-question i{transform:rotate(180deg)}
+.faq-answer{
+    display:none;
+    padding:0 22px 18px;
+    color:var(--muted);
+    font-size:.88rem;line-height:1.7;
+    border-top:1px solid var(--line);
+    padding-top:14px;
+}
+.faq-item.active .faq-answer{display:block}
+
+/* ============================================================
+   CTA النهائي
+   ============================================================ */
+.cta-band{
+    position:relative;overflow:hidden;
+    background:linear-gradient(120deg, var(--deep), var(--surface));
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:64px 0;
+    text-align:center;
+}
+.cta-band::before{
+    content:'';position:absolute;
+    width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,142,46,.18), transparent 65%);
+    top:-300px;left:-100px;pointer-events:none;
+}
+.cta-band::after{
+    content:'';position:absolute;
+    width:400px;height:400px;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,142,46,.10), transparent 65%);
+    bottom:-200px;right:-80px;pointer-events:none;
+}
+.cta-inner{position:relative;z-index:1}
+.cta-inner h2{
+    font-size:clamp(1.5rem, 2.8vw, 2.1rem);
+    font-weight:900;color:var(--text);
+    margin:12px 0 14px;
+}
+.cta-inner p{
+    color:var(--muted);max-width:600px;
+    margin:0 auto 26px;font-size:.96rem;
+}
+.cta-secure{
+    margin-top:16px;
+    color:var(--muted);font-size:.8rem;
+}
+.cta-secure i{color:var(--gold);margin-left:6px}
+
+/* ============================================================
+   الفوتر — مطابق لفوتر المتجر
+   ============================================================ */
+footer{
+    background:var(--deep);
+    padding:56px 0 0;
+    border-top:1px solid var(--line);
+}
+.footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;
+    gap:36px;padding-bottom:40px;
+}
+.footer-brand{
+    display:flex;align-items:center;gap:11px;
+    margin-bottom:14px;
+}
+.footer-brand img{height:40px;width:auto}
+.footer-brand strong{
+    font-family:'Alexandria';color:var(--text);
+    font-size:.94rem;display:block;font-weight:800;
+    line-height:1.25;
+}
+.footer-brand small{
+    font-size:.7rem;color:rgba(255,255,255,.5);
+    display:block;
+}
+.footer-desc{
+    font-size:.85rem;color:var(--muted);
+    line-height:1.75;margin-bottom:16px;
+}
+.footer-social{display:flex;gap:8px}
+.footer-social a{
+    width:36px;height:36px;border-radius:10px;
+    display:grid;place-items:center;
+    background:rgba(255,255,255,.05);
+    color:var(--text);
+    font-size:.9rem;
+    border:1px solid var(--line);
+    transition:all .22s;
+}
+.footer-social a:hover{
+    background:var(--orange);color:var(--deep);
+    transform:translateY(-3px);
+}
+
+footer h4{
+    color:var(--text);font-size:.94rem;font-weight:800;
+    margin-bottom:16px;padding-bottom:10px;
+    position:relative;
+}
+footer h4::after{
+    content:'';position:absolute;
+    bottom:0;right:0;
+    width:28px;height:2px;
+    background:var(--orange-2);border-radius:2px;
+}
+.footer-links li{margin-bottom:10px}
+.footer-links a{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.86rem;color:var(--muted);
+    transition:color .2s, transform .2s;
+}
+.footer-links a:hover{color:var(--gold);transform:translateX(-3px)}
+.footer-links i{font-size:.62rem;color:var(--orange-2)}
+
+.footer-contact li{
+    display:flex;align-items:flex-start;gap:10px;
+    margin-bottom:12px;font-size:.86rem;
+    color:var(--muted);
+}
+.footer-contact i{
+    color:var(--orange-2);margin-top:4px;
+    font-size:.88rem;flex-shrink:0;
+}
+.footer-contact a{color:var(--muted);transition:color .2s}
+.footer-contact a:hover{color:var(--gold)}
+
+.footer-bottom{
+    border-top:1px solid var(--line);
+    padding:20px 0;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;
+    font-size:.78rem;color:var(--muted);
+}
+.payment-row{
+    display:flex;align-items:center;gap:10px;
+    flex-wrap:wrap;
+}
+.payment-row img{
+    height:22px;width:auto;opacity:.9;
+    background:#fff;border-radius:4px;padding:2px 5px;
+    transition:opacity .2s, transform .2s;
+}
+.payment-row img:hover{opacity:1;transform:scale(1.05)}
+.legal-link{color:var(--gold);transition:color .2s}
+.legal-link:hover{color:var(--text);text-decoration:underline}
+
+/* ============================================================
+   نافذة الدفع
+   ============================================================ */
+.modal-overlay{
+    position:fixed;inset:0;z-index:10000;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;
+    background:rgba(0,0,0,.78);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    visibility:hidden;opacity:0;
+    transition:opacity .25s ease, visibility .25s ease;
+}
+.modal-overlay.active{visibility:visible;opacity:1}
+
+.modal-card{
+    width:min(860px, 100%);
+    max-height:92vh;
+    overflow-y:auto;
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--line-2);
+    border-radius:22px;
+    padding:28px;
+    box-shadow:0 30px 80px rgba(0,0,0,.7);
+}
+.modal-close{
+    position:absolute;
+    top:14px;left:18px;
+    width:38px;height:38px;
+    display:grid;place-items:center;
+    border-radius:50%;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-size:1.5rem;line-height:1;
+    cursor:pointer;
+    transition:background .2s, color .2s;
+}
+.modal-close:hover{background:var(--orange);color:var(--deep)}
+
+.modal-card h2{
+    font-size:1.2rem;font-weight:900;
+    text-align:center;color:var(--text);
+    margin-bottom:20px;padding:0 40px;
+}
+#paymentIframe{
+    width:100%;height:600px;
+    border:0;border-radius:14px;
+    background:#ffffff;
+}
+.modal-note{
+    text-align:center;margin-top:14px;
+    color:var(--muted);font-size:.82rem;
+}
+
+/* ============================================================
+   الاستجابة
+   ============================================================ */
+@media (max-width:1100px){
+    .main-nav{display:none}
+    .nav-toggle{display:flex}
+    .hero-grid{grid-template-columns:1fr;gap:44px;text-align:center}
+    .hero p.lead{margin-inline:auto}
+    .hero-ctas,.hero-badges,.hero-meta,.price-hero{justify-content:center}
+    .hero-visual{order:-1}
+    .hero-cover{width:min(100%, 360px)}
+    .problem-grid,.benefits-grid{grid-template-columns:repeat(2,1fr)}
+    .journey-row{grid-template-columns:1fr;gap:32px}
+    .author-grid{grid-template-columns:1fr;gap:30px}
+    .author-image img{width:min(100%, 260px)}
+    .footer-grid{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:760px){
+    .nav-inner{height:68px;gap:10px}
+    .brand{gap:9px}
+    .brand img{height:36px}
+    .brand-text strong{
+        font-size:.82rem;line-height:1.18;
+        white-space:normal;
+        display:-webkit-box;
+        -webkit-line-clamp:2;
+        -webkit-box-orient:vertical;
+        overflow:hidden;
+    }
+    .brand-text small{display:none}
+    .nav-actions{gap:8px}
+    .nav-actions .btn span{display:none}
+    .nav-actions .btn{padding:10px 12px}
+    .section{padding:56px 0}
+    .hero{padding:40px 0 56px}
+    .hero h1{font-size:1.75rem}
+    .hero-cover{width:min(100%, 300px);padding:14px}
+    .price-hero .price{font-size:1.8rem}
+    .problem-grid,.benefits-grid,.toc-grid,.journey-gallery{grid-template-columns:1fr}
+    .author-stats{display:grid;grid-template-columns:1fr 1fr}
+    .footer-grid{grid-template-columns:1fr;gap:28px}
+    .footer-bottom{flex-direction:column;text-align:center}
+    .modal-card{padding:22px 16px}
+    #paymentIframe{height:520px}
+}
+
+@media (max-width:400px){
+    .container{width:min(1240px,100% - 28px)}
+    .hero-ctas .btn{width:100%}
+    .author-stats{grid-template-columns:1fr}
+    .brand-text strong{font-size:.76rem}
+    .nav-actions .btn{padding:9px 10px}
+}
+
+@media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+        scroll-behavior:auto !important;
+    }
+}
+</style>
 </head>
 <body>
 
-<!-- هيدر -->
-<div class="landing-header">
-    <div class="logo-container">
-        <h1>📘 الدليل المالي لغير الماليين</h1>
-    </div>
-</div>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
-<!-- Hero -->
-<section class="hero">
+<!-- ============================================================
+     الهيدر الموحد — مطابق لهيدر المتجر
+     ============================================================ -->
+<header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+
+        <a href="https://training.farouk-grup.com/Our-store.html"
+           class="brand"
+           aria-label="متجر مجموعة فاروق للإستشارات والأعمال — المتجر الرئيسي">
+            <img src="https://lh3.googleusercontent.com/d/1e6u-DPTinDJl_Q9wW3QvGgzFbXO_2sXa"
+                 alt="شعار مجموعة فاروق">
+            <span class="brand-text">
+                <strong>متجر مجموعة فاروق للإستشارات والأعمال</strong>
+                <small>المنتجات الرقمية</small>
+            </span>
+        </a>
+
+        <nav class="main-nav" aria-label="القائمة الرئيسية">
+            <a href="https://training.farouk-grup.com/Our-store.html">المتجر</a>
+            <a href="#book" class="is-active">الكتاب</a>
+            <a href="#chapters">الفصول</a>
+            <a href="#author">المؤلف</a>
+            <a href="#faq">الأسئلة الشائعة</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="https://training.farouk-grup.com/Our-store.html"
+               class="btn btn-gold btn-sm">
+                <i class="fas fa-arrow-right"></i> <span>العودة إلى المتجر</span>
+            </a>
+            <button class="nav-toggle" id="navToggle"
+                    aria-label="فتح قائمة التنقل"
+                    aria-expanded="false"
+                    aria-controls="mobileNav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+    </div>
+</header>
+
+<!-- ============================================================
+     قائمة الجوال
+     ============================================================ -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay" aria-hidden="true"></div>
+<aside class="mobile-nav" id="mobileNav" aria-hidden="true" aria-label="قائمة التنقل">
+    <div class="mobile-nav__head">
+        <span class="mobile-nav__title">القائمة</span>
+        <button class="mobile-nav__close" id="mobileNavClose" aria-label="إغلاق القائمة">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <nav class="mobile-nav__links" aria-label="روابط الصفحة">
+        <a href="https://training.farouk-grup.com/Our-store.html">المتجر الرئيسي</a>
+        <a href="#book">الكتاب</a>
+        <a href="#chapters">الفصول</a>
+        <a href="#author">المؤلف</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+    </nav>
+
+    <div class="mobile-nav__ctas">
+        <a href="https://training.farouk-grup.com/Our-store.html" class="btn btn-gold btn-sm">
+            <i class="fas fa-arrow-right"></i> العودة إلى المتجر
+        </a>
+        <a href="https://wa.me/905550196682" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+        </a>
+    </div>
+</aside>
+
+<main id="main">
+
+<!-- ============================================================
+     Hero
+     ============================================================ -->
+<section class="hero" id="book">
     <div class="container hero-grid">
-        <div class="hero-content">
-            <span class="hero-badge">النسخة الأولى</span>
-            <h2>حوّل <span>الأرقام</span> من مصدر قلق إلى أداة فهم</h2>
-            <p>الدليل الشامل لرواد الأعمال والمدراء غير الماليين لفهم وتفكيك رموز منظومة الإدارة المالية بكل بساطة ووضوح</p>
-            <button class="btn-gold" id="openModalBtn"><i class="fas fa-book-open"></i> احصل على نسختك الآن (19.99$)</button>
-            <p></p>
-            <div class="card-meta">
+
+        <div class="hero-copy">
+            <span class="eyebrow"><i class="fas fa-book"></i> كتاب إلكتروني</span>
+
+            <h1>حوّل <span class="grad">الأرقام</span> من مصدر قلق إلى أداة فهم</h1>
+
+            <p class="lead">
+                الدليل الشامل لرواد الأعمال والمدراء غير الماليين لفهم وتفكيك رموز منظومة
+                الإدارة المالية بكل بساطة ووضوح
+            </p>
+
+            <div class="hero-badges">
+                <span class="card-badge"><i class="fas fa-star"></i> الأكثر مبيعاً</span>
+                <span class="card-badge"><i class="fas fa-certificate"></i> النسخة الأولى</span>
+            </div>
+
+            <div class="price-hero">
+                <span class="price">19.99$</span>
+                <small>النسخة الإلكترونية</small>
+            </div>
+
+            <div class="hero-ctas">
+                <button class="btn btn-gold btn-lg" id="openModalBtn" data-open-payment>
+                    <i class="fas fa-book-open"></i> احصل على نسختك الآن
+                </button>
+            </div>
+
+            <div class="hero-meta">
                 <span><i class="fas fa-file-pdf"></i> PDF</span>
                 <span><i class="fas fa-file"></i> ePub</span>
                 <span><i class="fas fa-book-open"></i> 198 صفحة</span>
-           <span class="device-icons">
-                <i class="fab fa-apple"></i>
-                <i class="fab fa-android"></i>
-                <span>متوافق مع أبل وأندرويد</span>
+                <span><i class="fab fa-apple"></i> <i class="fab fa-android"></i> متوافق مع أبل وأندرويد</span>
             </div>
         </div>
-        <div class="hero-image">
-            <img src="https://lh3.googleusercontent.com/d/1i7p9pKUIrjM6lcv60ULm0JR7RGxDMSeN" alt="غلاف الدليل المالي">
+
+        <div class="hero-visual">
+            <div class="hero-cover">
+                <img src="https://lh3.googleusercontent.com/d/1i7p9pKUIrjM6lcv60ULm0JR7RGxDMSeN"
+                     alt="غلاف الدليل المالي لغير الماليين">
+            </div>
         </div>
+
     </div>
 </section>
 
-<!-- المشكلة - هل تعاني من؟ -->
-<section class="problem-section">
+<!-- ============================================================
+     المشكلة
+     ============================================================ -->
+<section class="section" id="problems">
     <div class="container">
-        <h3 class="section-title">هل تعاني من هذه المشاكل؟</h3>
+
+        <div class="section-head">
+            <span class="eyebrow"><i class="fas fa-triangle-exclamation"></i> المشكلة</span>
+            <h2>هل تعاني من هذه المشاكل؟</h2>
+            <p>ثلاث مشاكل مالية شائعة يعاني منها معظم المدراء ورواد الأعمال غير الماليين.</p>
+        </div>
+
         <div class="problem-grid">
-            <div class="problem-card">
-                <i class="fas fa-file-invoice-dollar"></i>
+            <article class="problem-card">
+                <div class="problem-icon"><i class="fas fa-file-invoice-dollar"></i></div>
                 <h4>أرباح ورقية.. وخزينة فارغة</h4>
                 <p>شركات كثيرة تحقق أرباحاً محاسبية لكنها تفلس بسبب نقص السيولة. هل تفهم الفرق بين الربح والتدفق النقدي؟</p>
-            </div>
-            <div class="problem-card">
-                <i class="fas fa-chart-line"></i>
+            </article>
+
+            <article class="problem-card">
+                <div class="problem-icon"><i class="fas fa-chart-line"></i></div>
                 <h4>المصطلحات المالية تخيفك</h4>
                 <p>"الاستهلاك"، "الإطفاء"، "رأس المال العامل"... مصطلحات تبدو معقدة لكنها في الواقع بسيطة إذا فهمتها بلغة الإدارة.</p>
-            </div>
-            <div class="problem-card">
-                <i class="fas fa-balance-scale"></i>
+            </article>
+
+            <article class="problem-card">
+                <div class="problem-icon"><i class="fas fa-balance-scale"></i></div>
                 <h4>قرارات مصيرية بدون أساس مالي</h4>
                 <p>هل تتخذ قرارات التوسع أو التوظيف أو التسعير بناءً على الحدس فقط؟ القرار بدون تحليل مالي مخاطرة كبيرة.</p>
-            </div>
+            </article>
         </div>
-        <p style="text-align: center; margin-top: 30px; font-weight: 500;">"المدير الذي لا يفهم المال قد ينجح مؤقتاً لكنه يعرض مشروعه لمخاطر غير محسوبة" </p>
+
+        <p class="problem-note">
+            "المدير الذي لا يفهم المال قد ينجح مؤقتاً لكنه يعرض مشروعه لمخاطر غير محسوبة"
+        </p>
     </div>
 </section>
 
-<!-- اقتباس رئيسي -->
-<section class="quote-section">
+<!-- ============================================================
+     اقتباس
+     ============================================================ -->
+<section class="quote-band">
     <div class="container">
-        <div class="quote-text">"المال ليس شأناً تقنياً يفوض بالكامل... بل هو لغة الإدارة ومرآة القرار وبوصلة الاستدامة."</div>
+        <div class="quote-text">
+            "المال ليس شأناً تقنياً يفوض بالكامل... بل هو لغة الإدارة ومرآة القرار وبوصلة الاستدامة."
+        </div>
         <div class="quote-author">– مقدمة الكتاب</div>
     </div>
 </section>
 
-<!-- ماذا ستتعلم / الفوائد الأساسية -->
-<section class="benefits-section">
+<!-- ============================================================
+     ماذا ستتعلم
+     ============================================================ -->
+<section class="section" id="learn">
     <div class="container">
-        <h3 class="section-title">ماذا ستتعلم في هذا الكتاب؟</h3>
+
+        <div class="section-head">
+            <span class="eyebrow"><i class="fas fa-graduation-cap"></i> المحتوى</span>
+            <h2>ماذا ستتعلم في هذا الكتاب؟</h2>
+            <p>ست مهارات أساسية تنقلك من الخوف من الأرقام إلى القيادة المالية الواثقة.</p>
+        </div>
+
         <div class="benefits-grid">
-            <div class="benefit-card">
+            <article class="benefit-card">
                 <div class="benefit-icon"><i class="fas fa-brain"></i></div>
                 <h4>العقلية المالية للمدير</h4>
                 <p>كيف تنمي عقلية المدير المالي وتتخلص من الخوف من الأرقام والمصطلحات</p>
-            </div>
-            <div class="benefit-card">
+            </article>
+
+            <article class="benefit-card">
                 <div class="benefit-icon"><i class="fas fa-calculator"></i></div>
                 <h4>قراءة القوائم المالية</h4>
                 <p>فهم قائمة الدخل والميزانية العمومية والتدفقات النقدية بلغة بسيطة واتخاذ قرارات مبنية عليها</p>
-            </div>
-            <div class="benefit-card">
+            </article>
+
+            <article class="benefit-card">
                 <div class="benefit-icon"><i class="fas fa-coins"></i></div>
                 <h4>إدارة التدفق النقدي</h4>
                 <p>اكتشف لماذا "النقد هو الملك" وكيف تتجنب فخ الإفلاس رغم وجود أرباح دفترية</p>
-            </div>
-            <div class="benefit-card">
+            </article>
+
+            <article class="benefit-card">
                 <div class="benefit-icon"><i class="fas fa-chart-pie"></i></div>
                 <h4>التحليل المالي السريع</h4>
                 <p>إتقان أهم النسب المالية (السيولة، الربحية، المديونية) وتفسيرها لاتخاذ قرارات استباقية</p>
-            </div>
-            <div class="benefit-card">
+            </article>
+
+            <article class="benefit-card">
                 <div class="benefit-icon"><i class="fas fa-chess-board"></i></div>
                 <h4>التخطيط والميزانيات</h4>
                 <p>كيف تبني ميزانية تقديرية وتخطط للمستقبل المالي لشركتك بدلاً من إدارة الأزمات</p>
-            </div>
-            <div class="benefit-card">
+            </article>
+
+            <article class="benefit-card">
                 <div class="benefit-icon"><i class="fas fa-shield"></i></div>
                 <h4>تجنب الأخطاء القاتلة</h4>
                 <p>تعرّف على الأخطاء المالية الخمسة الأكثر شيوعاً التي تؤدي إلى فشل الشركات وكيفية تفاديها</p>
-            </div>
+            </article>
         </div>
+
     </div>
 </section>
 
-<!-- ماذا يحتوي الكتاب؟ -->
-<section class="book-features">
+<!-- ============================================================
+     رحلة التعلم
+     ============================================================ -->
+<section class="section" id="journey" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="container">
-        <h3 class="section-title">رحلة متكاملة من الأساسيات إلى القيادة المالية</h3>
-        <div class="feature-row">
-            <div class="feature-content">
-                <ul class="feature-list">
-                    <li><i class="fas fa-check-circle"></i> <div><h5>الفكر المالي لغير الماليين</h5><p>تغلب على الخوف من الأرقام وابنِ العقلية المالية الصحيحة</p></div></li>
-                    <li><i class="fas fa-check-circle"></i> <div><h5>أساسيات المحاسبة بلغة بسيطة</h5><p>افهم المعادلة الأساسية: الأصول = الخصوم + حقوق الملكية</p></div></li>
-                    <li><i class="fas fa-check-circle"></i> <div><h5>القوائم المالية الثلاث</h5><p>قراءة تحليلية إدارية لقائمة الدخل، الميزانية، والتدفقات النقدية</p></div></li>
-                    <li><i class="fas fa-check-circle"></i> <div><h5>إدارة التكاليف والربحية</h5><p>تعرف على نقطة التعادل وكيف تؤثر التكاليف الثابتة والمتغيرة على أرباحك</p></div></li>
-                    <li><i class="fas fa-check-circle"></i> <div><h5>إدارة السيولة والتدفقات النقدية</h5><p>الباب الأهم: كيف تنجو شركتك وتحافظ على سيولتها</p></div></li>
-                    <li><i class="fas fa-check-circle"></i> <div><h5>الميزانيات والتخطيط المالي</h5><p>خطط للمستقبل بثقة واجعل الميزانية أداة توجيه لا قيداً</p></div></li>
-                </ul>
-            </div>
-            <div class="feature-gallery">
-                <img src="https://lh3.googleusercontent.com/d/1KExAHVo1tdyVmYYoGDLBGaPsHUcqaSct" alt="غلاف خلفي">
-                <img src="https://lh3.googleusercontent.com/d/1rfJHhtFGlhkcKUvhLgBXY51sFa3xjcy4" alt="لقطة من الداخل">
-            </div>
+
+        <div class="section-head">
+            <span class="eyebrow"><i class="fas fa-route"></i> رحلة التعلم</span>
+            <h2>رحلة متكاملة من الأساسيات إلى القيادة المالية</h2>
+            <p>خطوات متسلسلة تأخذك من فهم لغة المال إلى اتخاذ قرارات استراتيجية بثقة.</p>
         </div>
+
+        <div class="journey-row">
+
+            <div class="journey-list">
+                <div class="journey-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h5>الفكر المالي لغير الماليين</h5>
+                        <p>تغلب على الخوف من الأرقام وابنِ العقلية المالية الصحيحة</p>
+                    </div>
+                </div>
+
+                <div class="journey-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h5>أساسيات المحاسبة بلغة بسيطة</h5>
+                        <p>افهم المعادلة الأساسية: الأصول = الخصوم + حقوق الملكية</p>
+                    </div>
+                </div>
+
+                <div class="journey-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h5>القوائم المالية الثلاث</h5>
+                        <p>قراءة تحليلية إدارية لقائمة الدخل، الميزانية، والتدفقات النقدية</p>
+                    </div>
+                </div>
+
+                <div class="journey-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h5>إدارة التكاليف والربحية</h5>
+                        <p>تعرف على نقطة التعادل وكيف تؤثر التكاليف الثابتة والمتغيرة على أرباحك</p>
+                    </div>
+                </div>
+
+                <div class="journey-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h5>إدارة السيولة والتدفقات النقدية</h5>
+                        <p>الباب الأهم: كيف تنجو شركتك وتحافظ على سيولتها</p>
+                    </div>
+                </div>
+
+                <div class="journey-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h5>الميزانيات والتخطيط المالي</h5>
+                        <p>خطط للمستقبل بثقة واجعل الميزانية أداة توجيه لا قيداً</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="journey-gallery">
+                <img src="https://lh3.googleusercontent.com/d/1KExAHVo1tdyVmYYoGDLBGaPsHUcqaSct"
+                     alt="غلاف خلفي لكتاب الدليل المالي" loading="lazy">
+                <img src="https://lh3.googleusercontent.com/d/1rfJHhtFGlhkcKUvhLgBXY51sFa3xjcy4"
+                     alt="لقطة من داخل كتاب الدليل المالي" loading="lazy">
+            </div>
+
+        </div>
+
     </div>
 </section>
 
-<!-- جدول المحتويات -->
-<section class="toc-section">
+<!-- ============================================================
+     فصول الكتاب
+     ============================================================ -->
+<section class="section" id="chapters">
     <div class="container">
-        <h3 class="section-title">فصول الكتاب</h3>
+
+        <div class="section-head">
+            <span class="eyebrow"><i class="fas fa-list"></i> المحتويات</span>
+            <h2>فصول الكتاب</h2>
+            <p>أحد عشر باباً تغطي رحلة الفهم المالي من الصفر إلى الاحتراف الإداري.</p>
+        </div>
+
         <div class="toc-grid">
             <div class="toc-item"><i class="fas fa-bookmark"></i> الباب الأول: الفكر المالي لغير الماليين</div>
             <div class="toc-item"><i class="fas fa-bookmark"></i> الباب الثاني: أساسيات المحاسبة بلغة غير محاسبية</div>
@@ -395,117 +1252,380 @@
             <div class="toc-item"><i class="fas fa-bookmark"></i> الباب العاشر: الميزانيات والتخطيط المالي</div>
             <div class="toc-item"><i class="fas fa-bookmark"></i> الباب الحادي عشر: المصطلحات المالية</div>
         </div>
+
     </div>
 </section>
 
-<!-- عن المؤلف -->
-<section class="author-section">
+<!-- ============================================================
+     عن المؤلف
+     ============================================================ -->
+<section class="section" id="author" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="container">
-        <h3 class="section-title">عن المؤلف</h3>
+
+        <div class="section-head">
+            <span class="eyebrow"><i class="fas fa-user-tie"></i> المؤلف</span>
+            <h2>عن المؤلف</h2>
+        </div>
+
         <div class="author-grid">
+
             <div class="author-image">
-                <img src="https://lh3.googleusercontent.com/d/1WPc3zB8JQ_CctYERjApb3EPRLUdMP6Pw=w800-h1000" alt="فاروق العظم">
+                <img src="https://lh3.googleusercontent.com/d/1WPc3zB8JQ_CctYERjApb3EPRLUdMP6Pw=w800-h1000"
+                     alt="فاروق العظم" loading="lazy">
             </div>
+
             <div class="author-content">
                 <h4>فاروق العظم</h4>
-                <div class="author-title">مستشار تطوير الأعمال والمالية لقطاع الأغذية والمشروبات | خبير الامتياز التجاري وضبط التكاليف</div>
-                <p>خبرة تزيد عن 15 عاماً في تطوير الأنظمة التشغيلية والمالية، متخصص في ضبط التكاليف وتطوير فرق العمل. أسس مجموعة فاروق للأعمال لتقديم الاستشارات التي تدعم رواد الأعمال في بناء مشاريع منظمة وقابلة للنمو.</p>
+                <div class="author-title">
+                    مستشار تطوير الأعمال والمالية لقطاع الأغذية والمشروبات | خبير الامتياز التجاري وضبط التكاليف
+                </div>
+
+                <p>
+                    خبرة تزيد عن 15 عاماً في تطوير الأنظمة التشغيلية والمالية، متخصص في ضبط التكاليف
+                    وتطوير فرق العمل. أسس مجموعة فاروق للأعمال لتقديم الاستشارات التي تدعم رواد الأعمال
+                    في بناء مشاريع منظمة وقابلة للنمو.
+                </p>
+
                 <div class="author-stats">
-                    <div class="stat-item"><span class="stat-number">15+</span><p>عام خبرة</p></div>
-                    <div class="stat-item"><span class="stat-number">50+</span><p>مشروع تم إنجازه</p></div>
-                    <div class="stat-item"><span class="stat-number">150+</span><p>شخص تم تدريبهم</p></div>
+                    <div class="stat-item">
+                        <span class="stat-number">15+</span>
+                        <p>عام خبرة</p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <p>مشروع تم إنجازه</p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">150+</span>
+                        <p>شخص تم تدريبهم</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ============================================================
+     الأسئلة الشائعة
+     ============================================================ -->
+<section class="section" id="faq">
+    <div class="container">
+
+        <div class="section-head">
+            <span class="eyebrow"><i class="fas fa-circle-question"></i> الأسئلة الشائعة</span>
+            <h2>أسئلة شائعة</h2>
+            <p>أجوبة مباشرة لأكثر الأسئلة التي تصلنا حول الكتاب.</p>
+        </div>
+
+        <div class="faq-grid">
+            <div class="faq-item">
+                <button class="faq-question" type="button">
+                    <span>هل هذا الكتاب مناسب لي إذا لم تكن لدي أي خلفية محاسبية؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    نعم، هذا الكتاب صُمم خصيصاً لغير الماليين. يبدأ من الأساسيات ويشرح المفاهيم بلغة إدارية واضحة بعيداً عن التعقيد المحاسبي.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" type="button">
+                    <span>ما الفرق بين هذا الكتاب وكتب المحاسبة التقليدية؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    الكتاب لا يهدف لتحويلك إلى محاسب، بل إلى مدير يفهم لغة المال. يركز على التطبيق العملي واتخاذ القرار، وليس على القيود المحاسبية النظرية.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" type="button">
+                    <span>كيف سأستلم الكتاب بعد الشراء؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    بعد إتمام الدفع بنجاح، سيتم تحويلك لصفحة التحميل مباشرة ويمكنك تنزيل الكتاب بصيغة PDF أو ePub.
                 </div>
             </div>
         </div>
+
     </div>
 </section>
 
-<!-- الأسئلة الشائعة -->
-<section class="faq-section">
+<!-- ============================================================
+     CTA النهائي
+     ============================================================ -->
+<section class="cta-band">
+    <div class="container cta-inner">
+        <span class="eyebrow"><i class="fas fa-rocket"></i> ابدأ اليوم</span>
+        <h2>لا تترك مستقبل شركتك للصدفة</h2>
+        <p>
+            انضم إلى مئات المدراء ورواد الأعمال الذين غيروا نظرتهم للمال واتخذوا قرارات أكثر ذكاءً
+        </p>
+
+        <button class="btn btn-gold btn-lg" id="openModalBtn2" data-open-payment>
+            <i class="fas fa-shopping-cart"></i>
+            احصل على نسختك الآن بـ 19.99$ فقط
+        </button>
+
+        <p class="cta-secure">
+            <i class="fas fa-lock"></i>
+            دفع آمن - تحميل فوري
+        </p>
+    </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     الفوتر — مطابق لفوتر المتجر
+     ============================================================ -->
+<footer id="contact">
     <div class="container">
-        <h3 class="section-title">أسئلة شائعة</h3>
-        <div class="faq-grid">
-            <div class="faq-item">
-                <div class="faq-question"><span>هل هذا الكتاب مناسب لي إذا لم تكن لدي أي خلفية محاسبية؟</span> <i class="fas fa-chevron-down"></i></div>
-                <div class="faq-answer">نعم، هذا الكتاب صُمم خصيصاً لغير الماليين. يبدأ من الأساسيات ويشرح المفاهيم بلغة إدارية واضحة بعيداً عن التعقيد المحاسبي.</div>
+
+        <div class="footer-grid">
+
+            <!-- 1) هوية المجموعة -->
+            <div>
+                <div class="footer-brand">
+                    <img src="https://lh3.googleusercontent.com/d/1e6u-DPTinDJl_Q9wW3QvGgzFbXO_2sXa"
+                         alt="شعار مجموعة فاروق">
+                    <div>
+                        <strong>مجموعة فاروق للإستشارات والأعمال</strong>
+                        <small>استشارات · تدريب · أدوات مالية</small>
+                    </div>
+                </div>
+                <p class="footer-desc">
+                    نساعد رواد الأعمال والمستثمرين على بناء أنظمة تشغيل مربحة وقرارات مالية مدروسة،
+                    عبر منتجات رقمية وبرامج تدريب عملية.
+                </p>
+                <div class="footer-social">
+                    <a href="https://www.tiktok.com/@faroukazem?_r=1&_t=ZS-91Kw2RZUQHX" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com/faroukazem/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=100091571594026" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/905550196682" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
             </div>
-            <div class="faq-item">
-                <div class="faq-question"><span>ما الفرق بين هذا الكتاب وكتب المحاسبة التقليدية؟</span> <i class="fas fa-chevron-down"></i></div>
-                <div class="faq-answer">الكتاب لا يهدف لتحويلك إلى محاسب، بل إلى مدير يفهم لغة المال. يركز على التطبيق العملي واتخاذ القرار، وليس على القيود المحاسبية النظرية.</div>
+
+            <!-- 2) روابط الصفحة -->
+            <div>
+                <h4>روابط الصفحة</h4>
+                <ul class="footer-links">
+                    <li><a href="#book"><i class="fas fa-chevron-left"></i> الكتاب</a></li>
+                    <li><a href="#learn"><i class="fas fa-chevron-left"></i> ماذا ستتعلم</a></li>
+                    <li><a href="#chapters"><i class="fas fa-chevron-left"></i> الفصول</a></li>
+                    <li><a href="#author"><i class="fas fa-chevron-left"></i> المؤلف</a></li>
+                    <li><a href="#faq"><i class="fas fa-chevron-left"></i> الأسئلة الشائعة</a></li>
+                </ul>
             </div>
-            <div class="faq-item">
-                <div class="faq-question"><span>كيف سأستلم الكتاب بعد الشراء؟</span> <i class="fas fa-chevron-down"></i></div>
-                <div class="faq-answer">بعد إتمام الدفع بنجاح، سيتم تحويلك لصفحة التحميل مباشرة ويمكنك تنزيل الكتاب بصيغة PDF أو ePub.</div>
+
+            <!-- 3) روابط المجموعة -->
+            <div>
+                <h4>روابط المجموعة</h4>
+                <ul class="footer-links">
+                    <li><a href="https://training.farouk-grup.com/Our-store.html"><i class="fas fa-chevron-left"></i> المتجر الرئيسي</a></li>
+                    <li><a href="https://training.farouk-grup.com" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-left"></i> موقع التدريب</a></li>
+                    <li><a href="https://farouk-grup.com" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-left"></i> الموقع الرسمي</a></li>
+                    <li><a href="https://portal.farouk-grup.com/finance-hub" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-left"></i> المنصة الشاملة</a></li>
+                </ul>
             </div>
+
+            <!-- 4) التواصل -->
+            <div>
+                <h4>تواصل معنا</h4>
+                <ul class="footer-contact">
+                    <li>
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/905550196682" target="_blank" rel="noopener noreferrer">+905550196682</a>
+                    </li>
+                    <li>
+                        <i class="far fa-envelope"></i>
+                        <a href="mailto:faroukgrup@gmail.com">info@farouk-grup.com</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-location-dot"></i>
+                        <span>تركيا — إسطنبول</span>
+                    </li>
+                </ul>
+                <a href="https://wa.me/905550196682" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" style="margin-top:8px">
+                    <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+                </a>
+            </div>
+
         </div>
-    </div>
-</section>
 
-<!-- CTA -->
-<section class="cta-section">
-    <div class="container">
-        <h3>لا تترك مستقبل شركتك للصدفة</h3>
-        <p>انضم إلى مئات المدراء ورواد الأعمال الذين غيروا نظرتهم للمال واتخذوا قرارات أكثر ذكاءً</p>
-        <button class="btn-gold" id="openModalBtn2"><i class="fas fa-shopping-cart"></i> احصل على نسختك الآن بـ 19.99$ فقط</button>
-        <p style="margin-top:20px; font-size:0.9rem;"><i class="fas fa-lock"></i> دفع آمن - تحميل فوري</p>
-    </div>
-</section>
+        <div class="footer-bottom">
 
-<!-- الفوتر -->
-<footer>
-    <div class="container">
-        <p>© 2026 مجموعة فاروق للاستشارات والأعمال. جميع الحقوق محفوظة.</p>
-        <p style="margin-top:10px;"><span>الدليل المالي لغير الماليين</span> – النسخة الأولى</p>
+            <div class="payment-row">
+                <span>وسائل الدفع:</span>
+                <img src="https://img.icons8.com/color/48/visa.png" alt="Visa" loading="lazy">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" style="height:18px" loading="lazy">
+                <img src="https://img.icons8.com/color/48/000000/apple-pay.png" alt="Apple Pay" loading="lazy">
+                <img src="https://img.icons8.com/color/48/000000/paypal.png" alt="PayPal" loading="lazy">
+                <span style="display:inline-flex;align-items:center;gap:5px;font-size:.72rem">
+                    <i class="fas fa-lock" style="color:var(--orange-2)"></i> SSL آمن
+                </span>
+            </div>
+
+            <div>
+                <a href="privacy-policy.html" class="legal-link">اتفاقية الاستخدام · Legal Agreements · Mesafeli Satış Sözleşmesi</a>
+            </div>
+
+            <div>
+                جميع الحقوق محفوظة © 2026
+                <strong style="color:var(--gold)">FAROUK GRUP TRAINING</strong>
+            </div>
+
+        </div>
+
     </div>
 </footer>
 
-<!-- نافذة الدفع -->
-<div class="modal-overlay" id="paymentModal">
-    <div class="modal-card">
-        <span class="modal-close" id="closeModalBtn">&times;</span>
-        <h2><i class="fas fa-lock" style="margin-left:8px;"></i> إتمام عملية الشراء</h2>
-        <iframe id="paymentIframe" src="" allow="payment" allowfullscreen></iframe>
-        <p style="text-align:center; margin-top:15px; color:var(--text-muted); font-size:0.9rem;">
+<!-- ============================================================
+     نافذة الدفع
+     ============================================================ -->
+<div class="modal-overlay" id="paymentModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+        <button class="modal-close" id="closeModalBtn" type="button" aria-label="إغلاق نافذة الدفع">&times;</button>
+
+        <h2 id="paymentModalTitle">
+            <i class="fas fa-lock" style="margin-left:8px;"></i>
+            إتمام عملية الشراء
+        </h2>
+
+        <iframe
+            id="paymentIframe"
+            src="about:blank"
+            allow="payment"
+            allowfullscreen
+            title="نافذة الدفع الآمن"
+        ></iframe>
+
+        <p class="modal-note">
             بعد الدفع بنجاح، ستتلقى رابط تحميل الكتاب على بريدك الإلكتروني.
         </p>
     </div>
 </div>
 
+<!-- ============================================================
+     السكريبتات
+     ============================================================ -->
 <script>
-    (function() {
-        const PAYMENT_LINK = "https://www.entervia.co/checkout/71";
-        const modal = document.getElementById('paymentModal');
-        const iframe = document.getElementById('paymentIframe');
-        const openBtns = document.querySelectorAll('#openModalBtn, #openModalBtn2');
-        const closeBtn = document.getElementById('closeModalBtn');
+(function () {
+    'use strict';
 
-        function openModal() {
-            iframe.src = PAYMENT_LINK;
-            modal.classList.add('active');
-        }
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        openBtns.forEach(btn => btn.addEventListener('click', openModal));
+    /* ---------- الهيدر عند التمرير ---------- */
+    var siteHeader = document.getElementById('siteHeader');
+    function onScroll() {
+        if (!siteHeader) return;
+        siteHeader.classList.toggle('scrolled', window.scrollY > 10);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
-        function closeModal() {
-            modal.classList.remove('active');
-            iframe.src = '';
-        }
+    /* ---------- قائمة الجوال ---------- */
+    var navToggle = document.getElementById('navToggle');
+    var mobileNav = document.getElementById('mobileNav');
+    var mobileNavOverlay = document.getElementById('mobileNavOverlay');
+    var mobileNavClose = document.getElementById('mobileNavClose');
 
-        closeBtn.addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-        window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('active')) closeModal(); });
+    function openMobileNav() {
+        if (!mobileNav) return;
+        mobileNav.classList.add('open');
+        mobileNavOverlay.classList.add('open');
+        navToggle.setAttribute('aria-expanded', 'true');
+        mobileNav.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeMobileNav() {
+        if (!mobileNav) return;
+        mobileNav.classList.remove('open');
+        mobileNavOverlay.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        mobileNav.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
 
-        // FAQ accordion
-        document.querySelectorAll('.faq-question').forEach(question => {
-            question.addEventListener('click', () => {
-                const item = question.closest('.faq-item');
-                document.querySelectorAll('.faq-item').forEach(faq => {
-                    if (faq !== item) faq.classList.remove('active');
-                });
-                item.classList.toggle('active');
-            });
+    if (navToggle) navToggle.addEventListener('click', function () {
+        if (mobileNav.classList.contains('open')) closeMobileNav();
+        else openMobileNav();
+    });
+    if (mobileNavClose) mobileNavClose.addEventListener('click', closeMobileNav);
+    if (mobileNavOverlay) mobileNavOverlay.addEventListener('click', closeMobileNav);
+
+    document.querySelectorAll('.mobile-nav a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            closeMobileNav();
         });
-    })();
+    });
+
+    /* ---------- نافذة الدفع ---------- */
+    var PAYMENT_LINK = "https://www.entervia.co/checkout/71";
+
+    var modal = document.getElementById('paymentModal');
+    var iframe = document.getElementById('paymentIframe');
+    var openBtns = document.querySelectorAll('[data-open-payment]');
+    var closeBtn = document.getElementById('closeModalBtn');
+
+    function openModal() {
+        iframe.src = PAYMENT_LINK;
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        iframe.src = 'about:blank';
+        document.body.style.overflow = '';
+    }
+
+    openBtns.forEach(function (btn) {
+        btn.addEventListener('click', openModal);
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    window.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            if (modal.classList.contains('active')) closeModal();
+            if (mobileNav && mobileNav.classList.contains('open')) closeMobileNav();
+        }
+    });
+
+    /* ---------- FAQ Accordion ---------- */
+    document.querySelectorAll('.faq-question').forEach(function (question) {
+        question.addEventListener('click', function () {
+            var item = question.closest('.faq-item');
+            var isOpen = item.classList.contains('active');
+
+            document.querySelectorAll('.faq-item').forEach(function (faq) {
+                faq.classList.remove('active');
+            });
+
+            if (!isOpen) {
+                item.classList.add('active');
+            }
+        });
+    });
+
+    /* ---------- تعطيل حركات عند تقليل الحركة ---------- */
+    if (prefersReducedMotion) {
+        document.documentElement.style.scrollBehavior = 'auto';
+    }
+
+})();
 </script>
 
 </body>
